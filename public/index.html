@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2337">
+<meta name="description" content="Engineering Materials සිංහල පුනරීක්ෂණ වීඩියෝ, විසඳූ උදාහරණ සහ ඉංග්‍රීසි ප්‍රශ්න.">
+<title>ද්‍රව්‍ය විද්‍යාව · Sathini</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b283b'/%3E%3Cpath d='M20 5 34 13 34 28 20 36 6 28 6 13Z M6 13 20 21 34 13 M20 21V36' fill='none' stroke='%2356e5bf' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="course.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#102e41" rx="13"/><path d="M22 6 36 14V30L22 38 8 30V14Z M8 14 22 22 36 14 M22 22V38 M15 10 29 18V34" stroke="#57e4c0" fill="none" stroke-width="2.1" stroke-linejoin="round"/></svg><div><strong>Sathini<span>.</span></strong><small>Engineering Materials</small></div></div>
+<div class="global"><span id="ratio"></span><progress id="meter" max="17" value="0" aria-label="අවසන් කළ පාඩම් ගණන"></progress></div>
+<button id="menu" aria-expanded="false" aria-controls="catalog">පාඩම් 17</button>
+</div></header>
+<div class="layout">
+<aside id="catalog">
+<div class="cathead"><h2>පාඩම් මාලාව</h2><span id="count"></span></div>
+<label class="search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="පාඩමක් සොයන්න" aria-label="සිංහල හෝ ඉංග්‍රීසි වචනයකින් සොයන්න"></label>
+<nav id="list" aria-label="පාඩම් ලැයිස්තුව"></nav>
+</aside>
+<main>
+<div class="pagetitle"><div><p class="eyebrow" id="counter"></p><h1 id="title"></h1><p id="sub" lang="en"></p></div>
+<a id="download" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>MP4</a>
+</div>
+<div class="stage">
+<video controls playsinline preload="metadata" id="film" aria-label="වීඩියෝ පාඩම"></video>
+<button id="cover"><canvas id="art" width="1440" height="810" aria-hidden="true"></canvas>
+<span class="covercopy"><span id="label"></span><strong id="intro"></strong><span class="play"><span class="triangle"></span><span id="playtext"></span></span></span><span id="stamp"></span></button>
+</div>
+<p id="err" role="alert" hidden></p>
+<div class="transport"><button id="back10">−10 s</button><button id="plus10">+10 s</button><button id="speed" aria-label="වීඩියෝ වේගය">1×</button><div class="fill"></div><button id="prev">පෙර</button><button id="next">ඊළඟ පාඩම</button></div>
+<section class="study">
+<div id="tabs"><button data-tab="parts" aria-pressed="true">කොටස්</button><button data-tab="notes" aria-pressed="false">සිංහල සටහන</button><button data-tab="practice" aria-pressed="false" lang="en">Quiz <span id="qscore">3</span></button></div>
+<div id="parts"></div>
+<div id="notes" hidden></div>
+<div id="practice" hidden></div>
+</section>
+<footer>සිංහල පුනරීක්ෂණ මාලාව · PDF 01–17 <span>ඔබේ ප්‍රගතිය මේ browser එකේ සුරැකේ.</span></footer>
+</main>
+</div></body></html>
