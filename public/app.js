@@ -6,18 +6,20 @@ try {state=JSON.parse(localStorage.getItem(key))||{}} catch(e){}
 state.history??={};state.answers??={};state.done??={};
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}};
 // Keep each existing viewer in the same chapter when its duration changes.
-if(!state.narration2){
+if(!state.narration3){
  for(const lesson of lessons){
   const pos=state.history[lesson.id];
   if(!Number.isFinite(pos)||pos<=0)continue;
-  if(pos>=lesson.previousEnd){state.history[lesson.id]=0;continue}
-  const j=lesson.chapters.findLastIndex(c=>c.previousStart<=pos);
+  const start=c=>state.narration2?c.v2Start:c.previousStart;
+  const end=state.narration2?lesson.v2End:lesson.previousEnd;
+  if(pos>=end){state.history[lesson.id]=0;continue}
+  const j=lesson.chapters.findLastIndex(c=>start(c)<=pos);
   if(j<0)continue;
   const ch=lesson.chapters[j],next=lesson.chapters[j+1];
-  const fraction=(pos-ch.previousStart)/((next?.previousStart??lesson.previousEnd)-ch.previousStart);
-  state.history[lesson.id]=Math.floor(ch.t+fraction*((next?.t??lesson.end)-ch.t));
+  const fraction=(pos-start(ch))/((next?start(next):end)-start(ch));
+  state.history[lesson.id]=ch.t+fraction*((next?.t??lesson.end)-ch.t);
  }
- state.narration2=true;save();
+ state.narration3=true;state.narration2=true;save();
 }
 function requested(){return lessons.find(d=>'#lesson-'+d.id===location.hash)?.id}
 let current,loaded=false,tab='parts',lastSec=-1;
@@ -88,7 +90,7 @@ function chapters(){
  $('parts').replaceChildren();$('notes').replaceChildren();
  for(let [j,ch] of current.chapters.entries()){
   let a=card('button','chapter'),label=card('span'),t=card('span','time',clock(ch.t)),p=card('span','page','PDF '+two(current.id)+' · '+ch.p);
-  label.append(card('b',null,ch.title),card('small',null,ch.en+'  ·  '+(ch.newVoice?'අලුත් හඬ':'මුල් හඬ')));a.append(t,label,p);a.onclick=()=>jump(ch.t);
+  label.append(card('b',null,ch.title),card('small',null,ch.en));a.append(t,label,p);a.onclick=()=>jump(ch.t);
   $('parts').append(a);
   let note=card('article','note'),head=card('div','notehead'),btn=card('button','time',clock(ch.t));btn.onclick=()=>jump(ch.t);
   head.append(btn,card('strong',null,ch.title),p.cloneNode(true));let steps=card('div','steps');for(let step of ch.steps)steps.append(card('div',null,step));
@@ -127,7 +129,7 @@ function openLesson(id,initial=false){
  if(!initial&&current===l){drawer(false);window.scrollTo(0,0);return}
  intent++;if(localMovie){URL.revokeObjectURL(localMovie);localMovie=''}
  loaded=false;film.pause();current=l;lastSec=-1;state.last=id;save();drawer(false);$('err').hidden=true;
- let src='media/'+two(id)+'.mp4?v=2';film.src=src;film.load();film.playbackRate=state.speed||1;
+ let src='media/'+two(id)+'.mp4?v=3';film.src=src;film.load();film.playbackRate=state.speed||1;
  $('speed').textContent=film.playbackRate+'×'; $('cover').hidden=false;
  $('title').textContent=l.title;$('sub').textContent=l.en+'  ·  '+l.chapters.length+' chapters';
  $('counter').textContent='පාඩම '+two(id)+' / 17    ·    PDF '+two(id)+'    ·    පිටු '+l.pages;
